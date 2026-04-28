@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>tonight</title>
+<style>
+  :root { --bg:#0f0f12; --fg:#e8e6e1; --muted:#7a7872; --accent:#c9a96e; }
+  * { box-sizing: border-box; }
+  body {
+    margin:0; min-height:100vh; background:var(--bg); color:var(--fg);
+    font-family: ui-serif, Georgia, serif; line-height:1.7;
+    display:flex; align-items:center; justify-content:center; padding:2rem;
+  }
+  main { max-width: 640px; width:100%; }
+  h1 { font-weight:400; font-size:1.4rem; color:var(--accent); margin-bottom:.3rem; }
+  p.sub { color:var(--muted); margin-top:0; font-size:.9rem; }
+  textarea {
+    width:100%; min-height:60vh; background:transparent; color:var(--fg);
+    border:none; border-left:2px solid var(--accent); padding:1rem 1.2rem;
+    font-family:inherit; font-size:1.05rem; line-height:1.7; resize:vertical;
+    outline:none;
+  }
+  .prompts { color:var(--muted); font-size:.9rem; margin:1.5rem 0; }
+  .prompts li { margin:.4rem 0; }
+  .actions { display:flex; gap:.8rem; margin-top:1rem; flex-wrap:wrap; }
+  button {
+    background:transparent; color:var(--fg); border:1px solid var(--muted);
+    padding:.6rem 1rem; font-family:inherit; font-size:.9rem; cursor:pointer;
+    border-radius:2px; transition: all .2s;
+  }
+  button:hover { border-color:var(--accent); color:var(--accent); }
+  .saved { color:var(--muted); font-size:.8rem; margin-left:auto; align-self:center; }
+  .gate { text-align:center; }
+  .gate p { color:var(--muted); margin:2rem 0 1rem; }
+  .gate button { margin-top:1rem; }
+</style>
+</head>
+<body>
+<main id="app">
+
+  <div id="gate" class="gate">
+    <h1>before you write</h1>
+    <p>this letter is for you, not for her. not tonight.<br>
+    save it. sleep on it. read it tomorrow.</p>
+    <button onclick="enter()">i understand</button>
+  </div>
+
+  <div id="editor" hidden>
+    <h1>what i actually want to say</h1>
+    <p class="sub">draft. local only. nobody sees this but you.</p>
+
+    <ul class="prompts">
+      <li>— what was the argument really about (not the surface trigger)?</li>
+      <li>— what's my part in it? specifically.</li>
+      <li>— what did she say that i didn't fully hear?</li>
+      <li>— what do i want to change, and how will she know it changed?</li>
+    </ul>
+
+    <textarea id="letter" placeholder="start anywhere. messy is fine."></textarea>
+
+    <div class="actions">
+      <button onclick="downloadLetter()">save as file</button>
+      <button onclick="clearLetter()">clear</button>
+      <span class="saved" id="status">autosaving…</span>
+    </div>
+  </div>
+
+</main>
+
+<script>
+  const KEY = "letter_draft_v1";
+  const ta = () => document.getElementById("letter");
+  const status = () => document.getElementById("status");
+
+  function enter() {
+    document.getElementById("gate").hidden = true;
+    document.getElementById("editor").hidden = false;
+    const saved = localStorage.getItem(KEY);
+    if (saved) ta().value = saved;
+    ta().focus();
+  }
+
+  let t;
+  document.addEventListener("input", (e) => {
+    if (e.target.id !== "letter") return;
+    clearTimeout(t);
+    status().textContent = "saving…";
+    t = setTimeout(() => {
+      localStorage.setItem(KEY, ta().value);
+      const now = new Date().toLocaleTimeString();
+      status().textContent = "saved " + now;
+    }, 400);
+  });
+
+  function downloadLetter() {
+    const blob = new Blob([ta().value], {type:"text/plain"});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    const stamp = new Date().toISOString().slice(0,16).replace(/[:T]/g,"-");
+    a.href = url; a.download = `letter-${stamp}.txt`;
+    a.click(); URL.revokeObjectURL(url);
+  }
+
+  function clearLetter() {
+    if (!confirm("clear the draft?")) return;
+    ta().value = ""; localStorage.removeItem(KEY);
+    status().textContent = "cleared";
+  }
+</script>
+</body>
+</html>
