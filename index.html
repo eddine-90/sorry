@@ -3,196 +3,254 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<title>for you</title>
+<meta name="robots" content="noindex">
+<title>urgent: please read</title>
 <style>
   :root {
-    --bg: #faf7f2;
-    --ink: #1a1a1a;
-    --muted: #6b6760;
-    --accent: #8b5a3c;
-    --line: #d9d3c7;
+    --bg: #fff5f5;
+    --ink: #2a1a1a;
+    --pink: #ff4d6d;
+    --soft: #ffd1dc;
+    --muted: #8a6b6b;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { background: var(--bg); color: var(--ink); }
   body {
-    font-family: ui-serif, "Iowan Old Style", Georgia, serif;
-    font-size: 18px; line-height: 1.7;
-    min-height: 100vh;
+    background: var(--bg); color: var(--ink); min-height: 100vh;
+    font-family: ui-rounded, "SF Pro Rounded", system-ui, sans-serif;
+    font-size: 18px; line-height: 1.65;
+    display: flex; align-items: center; justify-content: center;
+    padding: 1.5rem;
+    overflow-x: hidden;
   }
-  main { max-width: 620px; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
+  main { max-width: 540px; width: 100%; text-align: center; }
 
-  section { display: none; animation: fade .6s ease; }
+  section { display: none; animation: pop .5s cubic-bezier(.2,1.2,.4,1); }
   section.active { display: block; }
-  @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-
-  h1 { font-weight: 400; font-size: 1.6rem; margin-bottom: 1.5rem; color: var(--accent); }
-  p { margin-bottom: 1.2rem; }
-  .muted { color: var(--muted); font-size: 0.92rem; font-style: italic; }
-  .divider { height: 1px; background: var(--line); margin: 2.5rem 0; }
-
-  button, .btn {
-    background: transparent;
-    color: var(--ink);
-    border: 1px solid var(--ink);
-    padding: 0.7rem 1.3rem;
-    font: inherit; font-size: 0.95rem;
-    cursor: pointer;
-    border-radius: 2px;
-    transition: all 0.2s;
-    margin: 0.3rem 0.4rem 0.3rem 0;
-    text-decoration: none;
-    display: inline-block;
+  @keyframes pop {
+    from { opacity: 0; transform: scale(.92) translateY(10px); }
+    to { opacity: 1; transform: none; }
   }
-  button:hover, .btn:hover { background: var(--ink); color: var(--bg); }
-  button.ghost { border-color: var(--muted); color: var(--muted); }
 
-  .progress { display: flex; gap: 6px; margin-bottom: 3rem; }
-  .progress span {
-    flex: 1; height: 2px; background: var(--line); border-radius: 1px;
-    transition: background 0.4s;
+  h1 {
+    font-size: 1.9rem; font-weight: 800; margin-bottom: 1rem;
+    color: var(--pink); letter-spacing: -0.02em;
   }
-  .progress span.done { background: var(--accent); }
+  h2 { font-size: 1.4rem; font-weight: 700; margin: 1rem 0; }
+  p { margin-bottom: 1rem; }
+  .small { font-size: 0.88rem; color: var(--muted); }
+  .emoji { font-size: 2.4rem; display: block; margin: 0.5rem 0 1rem; }
+
+  button {
+    background: var(--pink); color: white; border: none;
+    padding: 0.85rem 1.6rem; font: inherit; font-weight: 700;
+    font-size: 1rem; border-radius: 999px; cursor: pointer;
+    margin: 0.4rem 0.3rem; transition: transform .15s, box-shadow .15s;
+    box-shadow: 0 4px 0 #c93657;
+  }
+  button:hover { transform: translateY(-2px); box-shadow: 0 6px 0 #c93657; }
+  button:active { transform: translateY(2px); box-shadow: 0 2px 0 #c93657; }
+  button.ghost {
+    background: transparent; color: var(--muted);
+    box-shadow: none; border: 1px dashed var(--muted);
+  }
+  button.ghost:hover { box-shadow: none; transform: none; color: var(--ink); }
+
+  .no-btn {
+    position: relative;
+    transition: all .2s;
+  }
+
+  .card {
+    background: white; border-radius: 20px; padding: 2rem 1.5rem;
+    box-shadow: 0 8px 30px rgba(255, 77, 109, 0.15);
+    border: 2px solid var(--soft);
+  }
+
+  .heart {
+    position: fixed; font-size: 1.5rem; pointer-events: none;
+    animation: float 3s ease-out forwards; z-index: 100;
+  }
+  @keyframes float {
+    to { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+  }
 
   textarea {
-    width: 100%; min-height: 140px;
-    background: transparent; color: var(--ink);
-    border: 1px solid var(--line);
-    padding: 1rem; font: inherit; font-size: 1rem;
-    border-radius: 2px; resize: vertical; outline: none;
+    width: 100%; min-height: 100px; padding: 0.9rem;
+    border: 2px solid var(--soft); border-radius: 12px;
+    font: inherit; font-size: 0.95rem; resize: vertical;
+    outline: none; background: white; color: var(--ink);
+    margin-top: 0.5rem;
   }
-  textarea:focus { border-color: var(--accent); }
+  textarea:focus { border-color: var(--pink); }
 
-  .reveal { color: var(--muted); cursor: pointer; text-decoration: underline; text-decoration-style: dotted; }
-  .hidden-text { display: none; }
-  .hidden-text.shown { display: inline; color: var(--ink); }
-
-  .choice-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+  .stamp {
+    display: inline-block; transform: rotate(-6deg);
+    border: 3px solid var(--pink); color: var(--pink);
+    padding: 0.3rem 0.8rem; font-weight: 800; font-size: 0.85rem;
+    border-radius: 6px; margin-bottom: 1rem; letter-spacing: 0.1em;
+  }
 </style>
 </head>
 <body>
 <main>
 
-  <div class="progress">
-    <span id="p1"></span><span id="p2"></span><span id="p3"></span>
-    <span id="p4"></span><span id="p5"></span>
-  </div>
-
-  <!-- 1: arrival -->
+  <!-- 1: hook -->
   <section class="active" id="s1">
-    <p class="muted">i don't expect this to fix anything. i just need you to know i heard you.</p>
-    <div class="divider"></div>
-    <p>if you don't want to read this right now, that's okay. close the tab. i'll still be here when you're ready.</p>
-    <p>if you do — there are five short pages. it'll take you maybe four minutes.</p>
-    <button onclick="go(2)">okay</button>
-    <button class="ghost" onclick="window.close()">not now</button>
+    <div class="card">
+      <span class="stamp">URGENT ★ DELIVERY</span>
+      <span class="emoji">🚨</span>
+      <h1>code red</h1>
+      <p>my heart filed a missing person report.</p>
+      <p class="small">suspect last seen: holding a grudge. armed with: facts. dangerously cute.</p>
+      <button onclick="go(2)">i'll hear you out 👀</button>
+      <button class="ghost" onclick="rude()">no thanks</button>
+    </div>
   </section>
 
-  <!-- 2: what you said -->
+  <!-- 2: the bit -->
   <section id="s2">
-    <h1>what you said</h1>
-    <p>you said [<em>fill this in: the actual thing she said tonight that you need her to know you heard. one sentence. her words, not your paraphrase</em>].</p>
-    <p>you were right.</p>
-    <p>i kept trying to defend myself in the moment because [<em>fill this in honestly — what were you actually doing? being defensive? avoiding? deflecting?</em>], and that meant you ended up having to repeat yourself, and that's not fair.</p>
-    <button onclick="go(3)">→</button>
+    <div class="card">
+      <span class="emoji">🤡</span>
+      <h1>exhibit A:</h1>
+      <p>me.</p>
+      <p>your honor, the defendant pleads <strong>guilty</strong> on all counts of being annoying earlier.</p>
+      <p class="small">requesting leniency on grounds of being deeply, embarrassingly into the prosecutor.</p>
+      <button onclick="go(3)">continue 📜</button>
+    </div>
   </section>
 
-  <!-- 3: what i got wrong -->
+  <!-- 3: actual feelings sneak in -->
   <section id="s3">
-    <h1>what i got wrong</h1>
-    <p>not in general. tonight. specifically:</p>
-    <p>— [<em>specific thing #1 you actually did wrong tonight. be concrete</em>]</p>
-    <p>— [<em>specific thing #2</em>]</p>
-    <p>— [<em>specific thing #3, if there is one — don't pad</em>]</p>
-    <p class="muted">("i'm sorry you felt that way" isn't on this list. that's not an apology. i know.)</p>
-    <button onclick="go(4)">→</button>
+    <div class="card">
+      <span class="emoji">💌</span>
+      <h1>real talk</h1>
+      <p>okay jokes off for one second.</p>
+      <p>i was a muppet. you weren't wrong. and i'd rather be wrong with you than right without you.</p>
+      <p class="small">jokes back on next slide don't worry.</p>
+      <button onclick="go(4)">brace yourself 🥁</button>
+    </div>
   </section>
 
-  <!-- 4: what i'm actually doing about it -->
+  <!-- 4: scientific evidence -->
   <section id="s4">
-    <h1>what changes</h1>
-    <p>promises are cheap after a fight. so just two things i'm actually going to do, that you'll be able to see:</p>
-    <p>1. [<em>one concrete behavior change. not "i'll be better" — something observable</em>]</p>
-    <p>2. [<em>second one. or delete this line if you only have one real one. one real one beats five fake ones</em>]</p>
-    <p>if i slip, i want you to call it out, and i won't get defensive about it. that's the deal i'm making with myself.</p>
-    <button onclick="go(5)">→</button>
+    <div class="card">
+      <span class="emoji">🔬</span>
+      <h1>scientific findings</h1>
+      <p style="text-align:left; padding-left: 0.5rem;">
+        ☑ life without you: 0/10<br>
+        ☑ my apologies per minute: through the roof<br>
+        ☑ your point earlier: extremely valid<br>
+        ☑ me: a clown 🤡<br>
+        ☑ this website: built in panic
+      </p>
+      <button onclick="go(5)">get to the point already</button>
+    </div>
   </section>
 
   <!-- 5: the question -->
   <section id="s5">
-    <h1>one question</h1>
-    <p>i'm not going to ask you to forgive me on a webpage. that's not how this works.</p>
-    <p>i'm asking for one thing: <strong>can we talk?</strong> not text. talk. when you're ready — tonight, tomorrow, this weekend, whenever.</p>
-
-    <div class="divider"></div>
-
-    <p class="muted">if you want to write something back here first, you can. it stays on your phone — nothing gets sent anywhere automatically. you'd copy it and send it yourself, or not.</p>
-    <textarea id="reply" placeholder="anything you want to say. or nothing."></textarea>
-
-    <div class="choice-row">
-      <button onclick="copyReply()">copy what i wrote</button>
-      <a class="btn" id="smsLink" href="#">send in messages</a>
-      <button class="ghost" onclick="clearReply()">clear</button>
+    <div class="card">
+      <span class="emoji">💍</span>
+      <h1>the big question</h1>
+      <h2>will you take me back?</h2>
+      <p class="small">(non-binding poll. results not legally enforceable. but spiritually devastating.)</p>
+      <div style="margin-top: 1.5rem;">
+        <button onclick="yes()">yes 💖</button>
+        <button class="no-btn" id="noBtn"
+                onmouseover="dodge(this)"
+                onclick="maybeNo()">no 💔</button>
+      </div>
+      <p class="small" style="margin-top: 1.5rem;">add a message if you want — it'll go to my whatsapp:</p>
+      <textarea id="note" placeholder="optional. roast me. i deserve it."></textarea>
     </div>
+  </section>
 
-    <div class="divider"></div>
-    <p class="muted">whatever you decide — thank you for reading this far.</p>
+  <!-- 6: yes ending -->
+  <section id="s6">
+    <div class="card">
+      <span class="emoji">🎉</span>
+      <h1>best news of my life</h1>
+      <p>tap the button to send your answer to my whatsapp so i actually believe this is real.</p>
+      <button onclick="sendWhatsApp('yes')">send to whatsapp 💌</button>
+      <p class="small" style="margin-top: 1.5rem;">…and then call me.</p>
+    </div>
+  </section>
+
+  <!-- 7: she clicked no enough times -->
+  <section id="s7">
+    <div class="card">
+      <span class="emoji">🥺</span>
+      <h1>okay okay</h1>
+      <p>i hear you. for real.</p>
+      <p>no pressure, no website is gonna fix it — i'll wait for you to be ready, and i'll be better.</p>
+      <p class="small">if you wanna send a message you can. or just close this. either is okay.</p>
+      <button onclick="sendWhatsApp('we need to talk')">send a message 💬</button>
+    </div>
   </section>
 
 </main>
 
 <script>
-  // --- CONFIGURE THIS ---
-  const YOUR_PHONE = "+1234567890"; // your number, so the "send in messages" link goes TO YOU
-  // ----------------------
+  // --- EDIT THIS ---
+  const YOUR_NUMBER = "212662253542"; // e.g. "905551234567" — international format, digits only, no +
+  // -----------------
 
   function go(n) {
     document.querySelectorAll("section").forEach(s => s.classList.remove("active"));
     document.getElementById("s" + n).classList.add("active");
-    for (let i = 1; i <= n; i++) {
-      const dot = document.getElementById("p" + i);
-      if (dot) dot.classList.add("done");
-    }
-    window.scrollTo({ top: 0, behavior: "smooth" });
-    // persist her draft if she's writing
-    const r = document.getElementById("reply");
-    if (r) r.value = localStorage.getItem("her_reply") || "";
+    window.scrollTo(0, 0);
   }
 
-  // autosave her reply locally so a refresh doesn't lose it
-  document.addEventListener("input", (e) => {
-    if (e.target.id === "reply") {
-      localStorage.setItem("her_reply", e.target.value);
-      updateSmsLink();
-    }
-  });
+  function rude() {
+    alert("rude. but fair. tap anywhere to keep reading anyway 🥺");
+    go(2);
+  }
 
-  function updateSmsLink() {
-    const text = document.getElementById("reply").value;
-    const link = document.getElementById("smsLink");
-    if (link) {
-      link.href = `sms:${YOUR_PHONE}?&body=${encodeURIComponent(text)}`;
+  // dodging "no" button — after a few dodges it just clicks
+  let dodgeCount = 0;
+  function dodge(btn) {
+    if (dodgeCount > 4) return; // give up eventually
+    dodgeCount++;
+    const x = (Math.random() - 0.5) * 200;
+    const y = (Math.random() - 0.5) * 80;
+    btn.style.transform = `translate(${x}px, ${y}px)`;
+  }
+
+  function maybeNo() {
+    if (dodgeCount <= 4) return; // shouldn't fire while dodging
+    go(7);
+  }
+
+  function yes() {
+    rainHearts();
+    setTimeout(() => go(6), 700);
+  }
+
+  function rainHearts() {
+    const emojis = ["💖","💕","💘","💝","💗","✨","🌹"];
+    for (let i = 0; i < 30; i++) {
+      setTimeout(() => {
+        const h = document.createElement("div");
+        h.className = "heart";
+        h.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        h.style.left = Math.random() * 100 + "vw";
+        h.style.top = "100vh";
+        h.style.animationDuration = (2 + Math.random() * 2) + "s";
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 4000);
+      }, i * 60);
     }
   }
 
-  async function copyReply() {
-    const text = document.getElementById("reply").value;
-    if (!text.trim()) return;
-    try {
-      await navigator.clipboard.writeText(text);
-      alert("copied. you decide what to do with it.");
-    } catch {
-      alert("couldn't copy automatically — select and copy manually.");
-    }
+  function sendWhatsApp(answer) {
+    const note = document.getElementById("note")?.value.trim() || "";
+    const message =
+      `answer: ${answer}` +
+      (note ? `\n\nps: ${note}` : "") +
+      `\n\n(sent from your apology website 🤡)`;
+    const url = `https://wa.me/${YOUR_NUMBER}?text=${encodeURIComponent(message)}`;
+    window.open(url, "_blank");
   }
-
-  function clearReply() {
-    document.getElementById("reply").value = "";
-    localStorage.removeItem("her_reply");
-    updateSmsLink();
-  }
-
-  updateSmsLink();
 </script>
 </body>
 </html>
