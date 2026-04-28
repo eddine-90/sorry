@@ -2,112 +2,197 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="robots" content="noindex">
-<title>tonight</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>for you</title>
 <style>
-  :root { --bg:#0f0f12; --fg:#e8e6e1; --muted:#7a7872; --accent:#c9a96e; }
-  * { box-sizing: border-box; }
+  :root {
+    --bg: #faf7f2;
+    --ink: #1a1a1a;
+    --muted: #6b6760;
+    --accent: #8b5a3c;
+    --line: #d9d3c7;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--bg); color: var(--ink); }
   body {
-    margin:0; min-height:100vh; background:var(--bg); color:var(--fg);
-    font-family: ui-serif, Georgia, serif; line-height:1.7;
-    display:flex; align-items:center; justify-content:center; padding:2rem;
+    font-family: ui-serif, "Iowan Old Style", Georgia, serif;
+    font-size: 18px; line-height: 1.7;
+    min-height: 100vh;
   }
-  main { max-width: 640px; width:100%; }
-  h1 { font-weight:400; font-size:1.4rem; color:var(--accent); margin-bottom:.3rem; }
-  p.sub { color:var(--muted); margin-top:0; font-size:.9rem; }
+  main { max-width: 620px; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
+
+  section { display: none; animation: fade .6s ease; }
+  section.active { display: block; }
+  @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+  h1 { font-weight: 400; font-size: 1.6rem; margin-bottom: 1.5rem; color: var(--accent); }
+  p { margin-bottom: 1.2rem; }
+  .muted { color: var(--muted); font-size: 0.92rem; font-style: italic; }
+  .divider { height: 1px; background: var(--line); margin: 2.5rem 0; }
+
+  button, .btn {
+    background: transparent;
+    color: var(--ink);
+    border: 1px solid var(--ink);
+    padding: 0.7rem 1.3rem;
+    font: inherit; font-size: 0.95rem;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: all 0.2s;
+    margin: 0.3rem 0.4rem 0.3rem 0;
+    text-decoration: none;
+    display: inline-block;
+  }
+  button:hover, .btn:hover { background: var(--ink); color: var(--bg); }
+  button.ghost { border-color: var(--muted); color: var(--muted); }
+
+  .progress { display: flex; gap: 6px; margin-bottom: 3rem; }
+  .progress span {
+    flex: 1; height: 2px; background: var(--line); border-radius: 1px;
+    transition: background 0.4s;
+  }
+  .progress span.done { background: var(--accent); }
+
   textarea {
-    width:100%; min-height:60vh; background:transparent; color:var(--fg);
-    border:none; border-left:2px solid var(--accent); padding:1rem 1.2rem;
-    font-family:inherit; font-size:1.05rem; line-height:1.7; resize:vertical;
-    outline:none;
+    width: 100%; min-height: 140px;
+    background: transparent; color: var(--ink);
+    border: 1px solid var(--line);
+    padding: 1rem; font: inherit; font-size: 1rem;
+    border-radius: 2px; resize: vertical; outline: none;
   }
-  .prompts { color:var(--muted); font-size:.9rem; margin:1.5rem 0; }
-  .prompts li { margin:.4rem 0; }
-  .actions { display:flex; gap:.8rem; margin-top:1rem; flex-wrap:wrap; }
-  button {
-    background:transparent; color:var(--fg); border:1px solid var(--muted);
-    padding:.6rem 1rem; font-family:inherit; font-size:.9rem; cursor:pointer;
-    border-radius:2px; transition: all .2s;
-  }
-  button:hover { border-color:var(--accent); color:var(--accent); }
-  .saved { color:var(--muted); font-size:.8rem; margin-left:auto; align-self:center; }
-  .gate { text-align:center; }
-  .gate p { color:var(--muted); margin:2rem 0 1rem; }
-  .gate button { margin-top:1rem; }
+  textarea:focus { border-color: var(--accent); }
+
+  .reveal { color: var(--muted); cursor: pointer; text-decoration: underline; text-decoration-style: dotted; }
+  .hidden-text { display: none; }
+  .hidden-text.shown { display: inline; color: var(--ink); }
+
+  .choice-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
 </style>
 </head>
 <body>
-<main id="app">
+<main>
 
-  <div id="gate" class="gate">
-    <h1>before you write</h1>
-    <p>this letter is for you, not for her. not tonight.<br>
-    save it. sleep on it. read it tomorrow.</p>
-    <button onclick="enter()">i understand</button>
+  <div class="progress">
+    <span id="p1"></span><span id="p2"></span><span id="p3"></span>
+    <span id="p4"></span><span id="p5"></span>
   </div>
 
-  <div id="editor" hidden>
-    <h1>what i actually want to say</h1>
-    <p class="sub">draft. local only. nobody sees this but you.</p>
+  <!-- 1: arrival -->
+  <section class="active" id="s1">
+    <p class="muted">i don't expect this to fix anything. i just need you to know i heard you.</p>
+    <div class="divider"></div>
+    <p>if you don't want to read this right now, that's okay. close the tab. i'll still be here when you're ready.</p>
+    <p>if you do — there are five short pages. it'll take you maybe four minutes.</p>
+    <button onclick="go(2)">okay</button>
+    <button class="ghost" onclick="window.close()">not now</button>
+  </section>
 
-    <ul class="prompts">
-      <li>— what was the argument really about (not the surface trigger)?</li>
-      <li>— what's my part in it? specifically.</li>
-      <li>— what did she say that i didn't fully hear?</li>
-      <li>— what do i want to change, and how will she know it changed?</li>
-    </ul>
+  <!-- 2: what you said -->
+  <section id="s2">
+    <h1>what you said</h1>
+    <p>you said [<em>fill this in: the actual thing she said tonight that you need her to know you heard. one sentence. her words, not your paraphrase</em>].</p>
+    <p>you were right.</p>
+    <p>i kept trying to defend myself in the moment because [<em>fill this in honestly — what were you actually doing? being defensive? avoiding? deflecting?</em>], and that meant you ended up having to repeat yourself, and that's not fair.</p>
+    <button onclick="go(3)">→</button>
+  </section>
 
-    <textarea id="letter" placeholder="start anywhere. messy is fine."></textarea>
+  <!-- 3: what i got wrong -->
+  <section id="s3">
+    <h1>what i got wrong</h1>
+    <p>not in general. tonight. specifically:</p>
+    <p>— [<em>specific thing #1 you actually did wrong tonight. be concrete</em>]</p>
+    <p>— [<em>specific thing #2</em>]</p>
+    <p>— [<em>specific thing #3, if there is one — don't pad</em>]</p>
+    <p class="muted">("i'm sorry you felt that way" isn't on this list. that's not an apology. i know.)</p>
+    <button onclick="go(4)">→</button>
+  </section>
 
-    <div class="actions">
-      <button onclick="downloadLetter()">save as file</button>
-      <button onclick="clearLetter()">clear</button>
-      <span class="saved" id="status">autosaving…</span>
+  <!-- 4: what i'm actually doing about it -->
+  <section id="s4">
+    <h1>what changes</h1>
+    <p>promises are cheap after a fight. so just two things i'm actually going to do, that you'll be able to see:</p>
+    <p>1. [<em>one concrete behavior change. not "i'll be better" — something observable</em>]</p>
+    <p>2. [<em>second one. or delete this line if you only have one real one. one real one beats five fake ones</em>]</p>
+    <p>if i slip, i want you to call it out, and i won't get defensive about it. that's the deal i'm making with myself.</p>
+    <button onclick="go(5)">→</button>
+  </section>
+
+  <!-- 5: the question -->
+  <section id="s5">
+    <h1>one question</h1>
+    <p>i'm not going to ask you to forgive me on a webpage. that's not how this works.</p>
+    <p>i'm asking for one thing: <strong>can we talk?</strong> not text. talk. when you're ready — tonight, tomorrow, this weekend, whenever.</p>
+
+    <div class="divider"></div>
+
+    <p class="muted">if you want to write something back here first, you can. it stays on your phone — nothing gets sent anywhere automatically. you'd copy it and send it yourself, or not.</p>
+    <textarea id="reply" placeholder="anything you want to say. or nothing."></textarea>
+
+    <div class="choice-row">
+      <button onclick="copyReply()">copy what i wrote</button>
+      <a class="btn" id="smsLink" href="#">send in messages</a>
+      <button class="ghost" onclick="clearReply()">clear</button>
     </div>
-  </div>
+
+    <div class="divider"></div>
+    <p class="muted">whatever you decide — thank you for reading this far.</p>
+  </section>
 
 </main>
 
 <script>
-  const KEY = "letter_draft_v1";
-  const ta = () => document.getElementById("letter");
-  const status = () => document.getElementById("status");
+  // --- CONFIGURE THIS ---
+  const YOUR_PHONE = "+1234567890"; // your number, so the "send in messages" link goes TO YOU
+  // ----------------------
 
-  function enter() {
-    document.getElementById("gate").hidden = true;
-    document.getElementById("editor").hidden = false;
-    const saved = localStorage.getItem(KEY);
-    if (saved) ta().value = saved;
-    ta().focus();
+  function go(n) {
+    document.querySelectorAll("section").forEach(s => s.classList.remove("active"));
+    document.getElementById("s" + n).classList.add("active");
+    for (let i = 1; i <= n; i++) {
+      const dot = document.getElementById("p" + i);
+      if (dot) dot.classList.add("done");
+    }
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    // persist her draft if she's writing
+    const r = document.getElementById("reply");
+    if (r) r.value = localStorage.getItem("her_reply") || "";
   }
 
-  let t;
+  // autosave her reply locally so a refresh doesn't lose it
   document.addEventListener("input", (e) => {
-    if (e.target.id !== "letter") return;
-    clearTimeout(t);
-    status().textContent = "saving…";
-    t = setTimeout(() => {
-      localStorage.setItem(KEY, ta().value);
-      const now = new Date().toLocaleTimeString();
-      status().textContent = "saved " + now;
-    }, 400);
+    if (e.target.id === "reply") {
+      localStorage.setItem("her_reply", e.target.value);
+      updateSmsLink();
+    }
   });
 
-  function downloadLetter() {
-    const blob = new Blob([ta().value], {type:"text/plain"});
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    const stamp = new Date().toISOString().slice(0,16).replace(/[:T]/g,"-");
-    a.href = url; a.download = `letter-${stamp}.txt`;
-    a.click(); URL.revokeObjectURL(url);
+  function updateSmsLink() {
+    const text = document.getElementById("reply").value;
+    const link = document.getElementById("smsLink");
+    if (link) {
+      link.href = `sms:${YOUR_PHONE}?&body=${encodeURIComponent(text)}`;
+    }
   }
 
-  function clearLetter() {
-    if (!confirm("clear the draft?")) return;
-    ta().value = ""; localStorage.removeItem(KEY);
-    status().textContent = "cleared";
+  async function copyReply() {
+    const text = document.getElementById("reply").value;
+    if (!text.trim()) return;
+    try {
+      await navigator.clipboard.writeText(text);
+      alert("copied. you decide what to do with it.");
+    } catch {
+      alert("couldn't copy automatically — select and copy manually.");
+    }
   }
+
+  function clearReply() {
+    document.getElementById("reply").value = "";
+    localStorage.removeItem("her_reply");
+    updateSmsLink();
+  }
+
+  updateSmsLink();
 </script>
 </body>
 </html>
